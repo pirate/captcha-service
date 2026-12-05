@@ -1,0 +1,11 @@
+services:
+  captcha:
+    build: .
+    ports:
+      - '127.0.0.1:5788:5788'
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+      - ./logs:/logs
+    restart: unless-stopped
